@@ -1,0 +1,223 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="">
+<title>极简工具箱 - 免费在线工具集</title>
+<style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f5f7fa;--card:#fff;--text:#2c3e50;--text2:#7f8c8d;--primary:#4a90d9;--primary2:#357abd;--border:#e8ecf1;--accent:#27ae60;--danger:#e74c3c;--shadow:0 2px 12px rgba(0,0,0,0.06);--radius:12px;--transition:0.2s ease}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+.header{background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);color:#fff;padding:32px 20px 40px;text-align:center;position:relative;overflow:hidden}
+.header::after{content:"";position:absolute;bottom:-50px;left:50%;transform:translateX(-50%);width:800px;height:100px;background:radial-gradient(ellipse,rgba(74,144,217,0.3),transparent 70%)}
+.header h1{font-size:2.2rem;font-weight:800;letter-spacing:-0.5px;position:relative;z-index:1}
+.header p{color:rgba(255,255,255,0.7);margin-top:8px;font-size:1rem;position:relative;z-index:1}
+.ad-banner{max-width:900px;margin:16px auto;padding:0 20px}
+.ad-banner .ad-slot{background:var(--card);border:2px dashed var(--border);border-radius:var(--radius);padding:20px;text-align:center;color:var(--text2);font-size:0.85rem;min-height:90px;display:flex;align-items:center;justify-content:center}
+.container{max-width:1100px;margin:0 auto;padding:0 20px 40px}
+.tool-nav{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0;justify-content:center}
+.tool-nav-btn{padding:8px 18px;border:1.5px solid var(--border);border-radius:20px;background:var(--card);cursor:pointer;font-size:0.9rem;color:var(--text);transition:all var(--transition);white-space:nowrap}
+.tool-nav-btn:hover{border-color:var(--primary);color:var(--primary)}
+.tool-nav-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.tool-section{display:none}
+.tool-section.active{display:block}
+.card{background:var(--card);border-radius:var(--radius);padding:28px;margin-bottom:20px;box-shadow:var(--shadow)}
+.card h2{font-size:1.3rem;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.card h2 .icon{font-size:1.5rem}
+.card .desc{color:var(--text2);font-size:0.9rem;margin-bottom:20px}
+textarea,input[type="text"],input[type="number"],select{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:0.95rem;font-family:inherit;transition:border-color var(--transition);background:var(--bg);resize:vertical}
+textarea:focus,input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(74,144,217,0.1)}
+textarea{min-height:150px;font-family:"Cascadia Code","Fira Code","Consolas",monospace}
+.btn{padding:10px 22px;border:none;border-radius:8px;cursor:pointer;font-size:0.95rem;font-weight:600;transition:all var(--transition);display:inline-flex;align-items:center;gap:6px}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary2);transform:translateY(-1px)}
+.btn-success{background:var(--accent);color:#fff}
+.btn-success:hover{opacity:0.9;transform:translateY(-1px)}
+.btn-outline{border:1.5px solid var(--border);background:var(--card);color:var(--text)}
+.btn-outline:hover{border-color:var(--primary);color:var(--primary)}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-group{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.result-box{margin-top:14px;padding:16px;background:var(--bg);border-radius:8px;font-family:"Cascadia Code","Fira Code","Consolas",monospace;font-size:0.9rem;word-break:break-all;max-height:300px;overflow-y:auto}
+.result-box.success{border-left:3px solid var(--accent)}
+.result-box.error{border-left:3px solid var(--danger);color:var(--danger)}
+.stats{display:flex;gap:20px;flex-wrap:wrap;margin:10px 0;font-size:0.9rem;color:var(--text2)}
+.stats span{display:flex;align-items:center;gap:4px}
+.drop-zone{border:2px dashed var(--border);border-radius:var(--radius);padding:40px;text-align:center;cursor:pointer;transition:all var(--transition);background:var(--bg)}
+.drop-zone:hover,.drop-zone.dragover{border-color:var(--primary);background:rgba(74,144,217,0.05)}
+.drop-zone .dz-icon{font-size:2.5rem;margin-bottom:10px}
+.drop-zone p{color:var(--text2);margin:4px 0}
+.drop-zone .dz-hint{font-size:0.8rem;color:var(--text2)}
+.preview-img{max-width:100%;max-height:300px;margin:12px 0;border-radius:8px;display:none}
+.qr-container{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.qr-input{flex:1;min-width:250px}
+.qr-output{text-align:center}
+#qrCanvas{border-radius:8px;box-shadow:var(--shadow)}
+.color-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:12px}
+.color-swatch{height:50px;border-radius:8px;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding:6px;font-size:0.75rem;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,0.5);font-family:monospace;transition:transform var(--transition)}
+.color-swatch:hover{transform:scale(1.05)}
+.pw-display{display:flex;gap:8px;align-items:center}
+.pw-display input{font-size:1.2rem;letter-spacing:2px;font-family:"Cascadia Code",monospace;text-align:center}
+.pw-options{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0;align-items:center}
+.pw-options label{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:0.9rem}
+.pw-options input[type="range"]{width:120px}
+.footer{text-align:center;padding:24px;color:var(--text2);font-size:0.85rem;border-top:1px solid var(--border)}
+@media(max-width:640px){.header h1{font-size:1.6rem}.tool-nav-btn{font-size:0.8rem;padding:6px 12px}.card{padding:18px}.qr-container{flex-direction:column}}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#2c3e50;color:#fff;padding:10px 24px;border-radius:20px;font-size:0.9rem;z-index:999;opacity:0;transition:opacity 0.3s;pointer-events:none}
+.toast.show{opacity:1}
+.file-tabs{display:flex;gap:4px;margin-bottom:16px;flex-wrap:wrap}
+.file-tab{padding:8px 16px;border-radius:8px 8px 0 0;cursor:pointer;font-size:0.85rem;border:1px solid var(--border);border-bottom:none;background:var(--bg);color:var(--text2);transition:all var(--transition)}
+.file-tab.active{background:var(--card);color:var(--primary);font-weight:600}</style>
+</head>
+<body>
+<header class="header"><h1>🛠 极简工具箱</h1><p>免费 · 安全 · 无需上传 · 所有数据本地处理</p></header>
+<div class="ad-banner"><div class="ad-slot">📢 Google AdSense — 日预估收益 .5-5/千次展示</div></div>
+<div class="container">
+<nav class="tool-nav" id="toolNav">
+<button class="tool-nav-btn active" data-tool="compress">📷 图片压缩</button>
+<button class="tool-nav-btn" data-tool="qrcode">📱 二维码</button>
+<button class="tool-nav-btn" data-tool="json">🔧 JSON</button>
+<button class="tool-nav-btn" data-tool="base64">🔐 Base64</button>
+<button class="tool-nav-btn" data-tool="password">🔑 密码</button>
+<button class="tool-nav-btn" data-tool="color">🎨 颜色</button>
+<button class="tool-nav-btn" data-tool="counter">📝 统计</button>
+<button class="tool-nav-btn" data-tool="urlcode">🔗 URL</button>
+</nav>
+<section class="tool-section active" id="tool-compress">
+<div class="card">
+<h2><span class="icon">📷</span> 图片压缩</h2>
+<p class="desc">纯本地压缩，不上传服务器。支持 JPG/PNG/WebP，可调节质量</p>
+<div class="drop-zone" id="dropZone"><div class="dz-icon">📁</div><p>点击或拖拽图片到此处</p><p class="dz-hint">支持 JPG/PNG/WebP/BMP | 单文件最大 20MB</p></div>
+<input type="file" id="imgInput" accept="image/*" multiple hidden>
+<img id="previewImg" class="preview-img" alt="预览">
+<div class="stats" id="imgStats" style="display:none">
+<span>📐 原始大小：<strong id="origSize">-</strong></span>
+<span>📏 分辨率：<strong id="imgRes">-</strong></span>
+<span>📦 压缩后：<strong id="compSize">-</strong></span>
+<span>📊 压缩率：<strong id="compRatio">-</strong></span>
+</div>
+<div style="margin:12px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<label style="font-size:0.9rem">质量：</label>
+<input type="range" id="quality" min="10" max="100" value="75" style="flex:1;max-width:200px">
+<span id="qualityVal" style="font-weight:600;min-width:40px">75%</span>
+<select id="imgFormat" style="width:auto;max-width:120px"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select>
+</div>
+<div class="btn-group">
+<button class="btn btn-primary" id="compressBtn" disabled>🚀 压缩</button>
+<button class="btn btn-success" id="downloadImg" disabled>💾 下载</button>
+<button class="btn btn-outline" id="resetImg">🔄 重选</button>
+</div>
+</div>
+</section>
+
+<section class="tool-section" id="tool-qrcode">
+<div class="card">
+<h2><span class="icon">📱</span> 二维码生成器</h2>
+<p class="desc">输入文本或网址，即时生成高清二维码</p>
+<div class="qr-container">
+<div class="qr-input">
+<textarea id="qrText" placeholder="输入文本、网址或任何内容...">https://www.example.com</textarea>
+<div style="margin:12px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<label style="font-size:0.9rem">尺寸：</label><input type="range" id="qrSize" min="128" max="512" value="256" style="flex:1;max-width:150px"><span id="qrSizeVal" style="font-weight:600">256px</span>
+<label style="font-size:0.9rem;margin-left:12px">颜色：</label><input type="color" id="qrColor" value="#000000" style="width:36px;height:36px;border:none;cursor:pointer">
+</div>
+<div class="btn-group"><button class="btn btn-primary" id="genQR">🔳 生成</button><button class="btn btn-outline" id="downloadQR">💾 下载</button></div>
+</div>
+<div class="qr-output"><canvas id="qrCanvas" width="256" height="256"></canvas></div>
+</div>
+</div>
+</section>
+<section class="tool-section" id="tool-json">
+<div class="card">
+<h2><span class="icon">🔧</span> JSON 格式化/验证</h2>
+<p class="desc">格式化压缩JSON、验证JSON语法</p>
+<textarea id="jsonInput" placeholder="粘贴JSON数据...">{"name":"张三","age":25,"hobbies":["编程","读书"],"address":{"city":"北京","district":"朝阳区"}}</textarea>
+<div class="btn-group">
+<button class="btn btn-primary" id="formatJSON">✨ 格式化</button>
+<button class="btn btn-outline" id="compressJSON">📦 压缩</button>
+<button class="btn btn-outline" id="validateJSON">✅ 验证</button>
+<button class="btn btn-outline" id="copyJSON">📋 复制</button>
+</div>
+<div class="result-box" id="jsonResult"></div>
+</div>
+</section>
+
+<section class="tool-section" id="tool-base64">
+<div class="card">
+<h2><span class="icon">🔐</span> Base64 编解码</h2>
+<p class="desc">文本与Base64互转，完美支持中文</p>
+<div class="file-tabs"><button class="file-tab active" data-mode="encode">🔒 编码</button><button class="file-tab" data-mode="decode">🔓 解码</button></div>
+<textarea id="base64Input" placeholder="输入要编码的文本...">Hello, 世界！</textarea>
+<div class="btn-group">
+<button class="btn btn-primary" id="base64Convert">🔄 转换</button>
+<button class="btn btn-outline" id="base64Copy">📋 复制</button>
+<button class="btn btn-outline" id="base64Swap">🔀 交换</button>
+</div>
+<div class="result-box" id="base64Result"></div>
+</div>
+</section>
+
+<section class="tool-section" id="tool-password">
+<div class="card">
+<h2><span class="icon">🔑</span> 随机密码生成器</h2>
+<p class="desc">生成高强度随机密码，使用 crypto.getRandomValues 安全随机</p>
+<div class="pw-display"><input type="text" id="pwOutput" readonly placeholder="点击生成密码"><button class="btn btn-primary" id="genPW">🔄 生成</button><button class="btn btn-outline" id="copyPW">📋</button></div>
+<div class="pw-options">
+<label>长度：<input type="range" id="pwLength" min="8" max="64" value="16"> <span id="pwLenVal">16</span></label>
+<label><input type="checkbox" id="pwUpper" checked> 大写</label>
+<label><input type="checkbox" id="pwLower" checked> 小写</label>
+<label><input type="checkbox" id="pwDigits" checked> 数字</label>
+<label><input type="checkbox" id="pwSymbols"> 符号</label>
+</div>
+<div class="result-box" id="pwStrength" style="font-family:inherit;text-align:center"></div>
+</div>
+</section>
+<section class="tool-section" id="tool-color">
+<div class="card">
+<h2><span class="icon">🎨</span> 颜色工具</h2>
+<p class="desc">颜色选择器、HEX/RGB/HSL转换、精选调色板</p>
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px">
+<input type="color" id="colorPicker" value="#4a90d9" style="width:60px;height:60px;border:none;cursor:pointer;border-radius:8px">
+<div><div style="font-family:monospace;font-size:1.1rem"><strong>HEX:</strong> <span id="hexVal">#4A90D9</span></div>
+<div style="font-family:monospace;font-size:0.9rem;color:var(--text2)"><strong>RGB:</strong> <span id="rgbVal">rgb(74,144,217)</span></div>
+<div style="font-family:monospace;font-size:0.9rem;color:var(--text2)"><strong>HSL:</strong> <span id="hslVal">hsl(210,65%,57%)</span></div></div>
+</div>
+<div class="btn-group" style="margin-bottom:12px"><button class="btn btn-outline" id="randomColor">🎲 随机</button><button class="btn btn-outline" id="copyHex">📋 HEX</button><button class="btn btn-outline" id="copyRGB">📋 RGB</button></div>
+<h3 style="font-size:1rem;margin:16px 0 8px">精选调色板</h3>
+<div class="color-grid" id="paletteGrid"></div>
+</div>
+</section>
+
+<section class="tool-section" id="tool-counter">
+<div class="card">
+<h2><span class="icon">📝</span> 字数统计</h2>
+<p class="desc">实时统计中英文字数、字符数、段落行数</p>
+<textarea id="counterInput" placeholder="输入或粘贴文本...">春眠不觉晓，处处闻啼鸟。夜来风雨声，花落知多少。\n\nHello World! This is a sample text for word counting.</textarea>
+<div class="stats" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin:12px 0">
+<div class="card" style="text-align:center;padding:16px;margin:0"><div style="font-size:1.8rem;font-weight:800;color:var(--primary)" id="countTotal">0</div><div style="font-size:0.8rem;color:var(--text2)">总字符数</div></div>
+<div class="card" style="text-align:center;padding:16px;margin:0"><div style="font-size:1.8rem;font-weight:800;color:var(--accent)" id="countCN">0</div><div style="font-size:0.8rem;color:var(--text2)">中文汉字</div></div>
+<div class="card" style="text-align:center;padding:16px;margin:0"><div style="font-size:1.8rem;font-weight:800;color:#e67e22" id="countEN">0</div><div style="font-size:0.8rem;color:var(--text2)">英文单词</div></div>
+<div class="card" style="text-align:center;padding:16px;margin:0"><div style="font-size:1.8rem;font-weight:800;color:#9b59b6" id="countPara">0</div><div style="font-size:0.8rem;color:var(--text2)">段落数</div></div>
+<div class="card" style="text-align:center;padding:16px;margin:0"><div style="font-size:1.8rem;font-weight:800;color:#1abc9c" id="countLine">0</div><div style="font-size:0.8rem;color:var(--text2)">行数</div></div>
+</div>
+</div>
+</section>
+
+<section class="tool-section" id="tool-urlcode">
+<div class="card">
+<h2><span class="icon">🔗</span> URL 编解码</h2>
+<p class="desc">URL编码与解码，处理中文和特殊字符</p>
+<div class="file-tabs"><button class="file-tab active" data-mode="urlEncode">🔒 编码</button><button class="file-tab" data-mode="urlDecode">🔓 解码</button></div>
+<textarea id="urlInput" placeholder="输入文本或URL...">https://example.com/搜索?q=你好世界&page=1</textarea>
+<div class="btn-group"><button class="btn btn-primary" id="urlConvert">🔄 转换</button><button class="btn btn-outline" id="urlCopy">📋 复制</button></div>
+<div class="result-box" id="urlResult"></div>
+</div>
+</section>
+
+<div class="ad-banner" style="margin-top:20px"><div class="ad-slot">📢 Google AdSense 广告位 — 您的广告可以出现在这里</div></div>
+</div>
+<footer class="footer"><p>极简工具箱 © 2026 | 所有工具免费使用 | 数据全部在浏览器本地处理，不会上传</p></footer>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
